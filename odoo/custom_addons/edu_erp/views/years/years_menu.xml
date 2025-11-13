@@ -1,0 +1,8 @@
+<odoo>
+    <menuitem 
+        id="menu_school_year"
+        name="Years"
+        parent="edu_menu_root_academic"
+        action="years_view_action"
+    />
+</odoo>

@@ -1,0 +1,43 @@
+<odoo>
+    <record id="years_view_tree" model="ir.ui.view">
+        <field name="name">Years Tree</field>
+        <field name="model">years</field>
+        <field name="arch" type="xml">
+            <tree class="edu-table">
+                <field name="name" />
+                <field name="start_date" />
+                <field name="end_date" />
+                <field name="status" class="status-dot" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="years_view_form" model="ir.ui.view">
+        <field name="name">Years Form</field>
+        <field name="model">years</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <header>
+                        <button name="activate_year" string="Activate" type="object" class="btn-primary" invisible="status"/>
+                        <button name="activate_year" string="Inactivate" type="object" class="btn-secondary" invisible="not status"/>
+                        <widget name="web_ribbon" title="Active" bg_color="text-bg-success" invisible="not status"/>
+                        <widget name="web_ribbon" title="Inactive" bg_color="text-bg-secondary" invisible="status"/>
+                    </header>
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <separator string="Dates"/>
+                    <group>
+                        <field name="start_date" />
+                        <field name="end_date" />   
+                    </group>
+                    <field name="status" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

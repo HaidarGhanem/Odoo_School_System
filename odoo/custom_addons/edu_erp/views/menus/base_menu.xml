@@ -1,0 +1,27 @@
+<odoo>
+    <menuitem
+        id="edu_menu_root"
+        name="School Management"
+        web_icon="edu_erp,static/description/icon.png"
+    />
+    <menuitem
+        id="edu_menu_root_academic"
+        name="Academic"
+        parent="edu_menu_root"
+    />
+    <menuitem
+        id="edu_menu_root_administration"
+        name="Administration"
+        parent="edu_menu_root"
+    />
+    <menuitem
+        id="edu_menu_root_financial"
+        name="Financial"
+        parent="edu_menu_root"
+    />
+    <menuitem
+        id="edu_menu_root_daily"
+        name="Daily Operations"
+        parent="edu_menu_root"
+    />
+</odoo>

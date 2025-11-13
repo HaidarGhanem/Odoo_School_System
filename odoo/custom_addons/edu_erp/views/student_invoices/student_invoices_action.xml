@@ -1,0 +1,7 @@
+<odoo>
+    <record id="student_invoice_view_action" model="ir.actions.act_window">
+        <field name="name">Student Invoices Views</field>
+        <field name="res_model">student.invoice</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

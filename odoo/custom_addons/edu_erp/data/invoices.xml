@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <record id="hcode_sequence" model="ir.sequence">
+            <field name="name">Student Invoices Seq</field>
+            <field name="code">student_invoices_seq</field>
+            <field name="prefix">S-INV</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>

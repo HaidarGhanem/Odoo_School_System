@@ -1,0 +1,7 @@
+<odoo>
+    <record id="semesters_view_action" model="ir.actions.act_window">
+        <field name="name">Semesters Views</field>
+        <field name="res_model">semesters</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,8 @@
+<odoo>
+    <menuitem 
+        id="menu_school_subject"
+        name="Subjects"
+        parent="edu_menu_root_academic"
+        action="subject_view_action"
+    />
+</odoo>

@@ -1,0 +1,8 @@
+<odoo>
+    <menuitem 
+        id="menu_school_calendar"
+        name="Calendar"
+        parent="edu_menu_root_daily"
+        action="calendar_fee_view_action"
+    />
+</odoo>

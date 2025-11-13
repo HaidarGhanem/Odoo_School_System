@@ -1,0 +1,57 @@
+<odoo>
+    <record id="tuition_fee_view_tree" model="ir.ui.view">
+        <field name="name">Tuition Fee Tree</field>
+        <field name="model">tuition.fee</field>
+        <field name="arch" type="xml">
+            <tree string="Tuition Fees" decoration-info="amount &lt;= 0" decoration-success="total_amount &gt; 0">
+                <field name="grade_id" />
+                <field name="amount" />
+                <field name="tax_rate" />
+                <field name="total_amount" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="tuition_fee_view_form" model="ir.ui.view">
+        <field name="name">Tuition Fee Form</field>
+        <field name="model">tuition.fee</field>
+        <field name="arch" type="xml">
+            <form string="Tuition Fee">
+                <sheet>
+                    <header>
+                        <field name="total_amount" widget="monetary" readonly="1" class="oe_highlight"/>
+                    </header>
+
+                    <div class="oe_title">
+                        <label for="grade_id" class="text-muted"/>
+                        <h2>
+                            <field name="grade_id" class="o_text_primary"/>
+                        </h2>
+                        <label for="name"/>
+                        <h2>
+                            <field name="name" class="o_text_primary"/>
+                        </h2>
+                    </div>
+
+                    <group>
+                        <group string="Fee Details">
+                            <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="currency_id"/>
+                            <field name="tax_rate"/>
+                            <field name="total_amount" readonly="1" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                        </group>
+                        <group string="Classification">
+                            <field name="year_id" />
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Notes">
+                            <field name="description" placeholder="Enter additional details or conditions about this fee..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

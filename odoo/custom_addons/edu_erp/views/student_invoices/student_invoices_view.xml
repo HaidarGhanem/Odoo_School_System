@@ -1,0 +1,74 @@
+<odoo>
+    <record id="student_invoices_view_tree" model="ir.ui.view">
+        <field name="name">student.invoice.tree</field>
+        <field name="model">student.invoice</field>
+        <field name="arch" type="xml">
+            <tree string="Student Invoices" class="edu-table">
+                <field name="inv_code"/>
+                <field name="student_id"/>
+                <field name="due_date"/>
+                <field name="total_amount"/>
+                <field name="total_paid"/>
+                <field name="balance_due"/>
+                <field name="status" widget="statusbar"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="student_invoices_view_form" model="ir.ui.view">
+        <field name="name">student.invoice.form</field>
+        <field name="model">student.invoice</field>
+        <field name="arch" type="xml">
+            <form string="Student Invoice">
+                <sheet>
+                    <header>
+                        <button name="bill_payment" string="Bill Payment" type="object" class="btn-primary"/>
+                        <field name="status" widget="statusbar"/>
+                    </header>
+
+                    <group>
+                        <field name="inv_code" readonly="1"/>
+                        <field name="student_id" readonly="1"/>
+                        <field name="year_id"/>
+                        <field name="grade_id"/>
+                    </group>
+
+                    <group>
+                        <field name="date"/>
+                        <field name="due_date"/>
+                    </group>
+
+                    <group>
+                        <field name="tuition_fee_id"/>
+                        <field name="additional_fee_ids"/>
+                    </group>
+
+                    <group>
+                        <field name="total_tuition" readonly="1"/>
+                        <field name="total_additional" readonly="1"/>
+                        <field name="total_amount" readonly="1"/>
+                        <field name="total_paid" readonly="1"/>
+                        <field name="balance_due" readonly="1"/>
+                    </group>
+
+                    <group>
+                        <field name="description"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Payment History">
+                            <field name="payment_ids">
+                                <tree editable="false">
+                                    <field name="payment_date"/>
+                                    <field name="amount"/>
+                                    <field name="payment_method"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

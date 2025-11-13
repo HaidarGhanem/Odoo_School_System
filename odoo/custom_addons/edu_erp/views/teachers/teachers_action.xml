@@ -1,0 +1,7 @@
+<odoo>
+    <record id="teacher_view_action" model="ir.actions.act_window">
+        <field name="name">Teachers View</field>
+        <field name="res_model">teachers</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

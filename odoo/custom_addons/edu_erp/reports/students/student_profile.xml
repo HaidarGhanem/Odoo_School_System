@@ -1,0 +1,83 @@
+<odoo>
+    <record id="student_profile_report" model="ir.actions.report">
+        <field name="name">Student Profile</field>
+        <field name="model">students</field>
+        <field name="report_type">qweb-html</field>
+        <field name="binding_model_id" ref="model_students"/>
+        <field name="binding_type">report</field>
+        <field name="report_name">edu_erp.student_profile_report_template</field>
+    </record>
+
+    <template id="student_profile_report_template" name="Student Profile Report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+
+                <div class="page p-4" style="background-color: #f9fafb; font-family: 'Segoe UI', sans-serif;">
+
+                    <div class="card shadow-sm border-0 mb-4 mx-auto" style="max-width: 900px; border-radius: 14px;">
+                        <div class="card-body bg-white p-4">
+
+                            <div class="row align-items-center mb-4">
+                                <div class="col-3 text-center">
+                                    <img t-if="doc.photo" t-att-src="'data:image/png;base64,%s' % doc.photo"
+                                         style="width:120px; height:120px; border-radius:50%; border:3px solid #3b82f6; object-fit:cover;"/>
+                                    <t t-if="not doc.photo">
+                                        <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center mx-auto"
+                                             style="width:120px; height:120px; font-size:40px;"></div>
+                                    </t>
+                                </div>
+                                <div class="col-9">
+                                    <h3 class="fw-bold mb-1 text-dark"><t t-esc="doc.name"/></h3>
+                                    <p class="text-muted mb-2">Student Code: <span class="fw-semibold text-dark"><t t-esc="doc.hcode or 'N/A'"/></span></p>
+                                    <span class="badge bg-secondary px-3 py-2 text-uppercase"><t t-esc="doc.status or 'Active'"/></span>
+                                </div>
+                            </div>
+
+                            <h5 class="fw-bold text-secondary border-bottom pb-2 mb-3">Personal Information</h5>
+                            <div class="row mb-4">
+                                <div class="col-6">
+                                    <p><strong>Gender:</strong> <t t-esc="doc.gender or '-'"/></p>
+                                    <p><strong>Birth Date:</strong> <t t-esc="doc.birth_date or '-'"/></p>
+                                    <p><strong>Phone:</strong> <t t-esc="doc.phone or '-'"/></p>
+                                </div>
+                                <div class="col-6">
+                                    <p><strong>Email:</strong> <t t-esc="doc.email or '-'"/></p>
+                                    <p><strong>Nationality:</strong> <t t-esc="doc.nationality or '-'"/></p>
+                                    <p><strong>City:</strong> <t t-esc="doc.city or '-'"/></p>
+                                </div>
+                            </div>
+
+                            <h5 class="fw-bold text-secondary border-bottom pb-2 mb-3">Family Information</h5>
+                            <div class="row mb-4">
+                                <div class="col-6">
+                                    <p><strong>Father Name:</strong> <t t-esc="doc.father_name or '-'"/></p>
+                                    <p><strong>Father Phone:</strong> <t t-esc="doc.father_phone or '-'"/></p>
+                                </div>
+                                <div class="col-6">
+                                    <p><strong>Mother Name:</strong> <t t-esc="doc.mother_name or '-'"/></p>
+                                    <p><strong>Mother Phone:</strong> <t t-esc="doc.mother_phone or '-'"/></p>
+                                </div>
+                            </div>
+
+                            <h5 class="fw-bold text-secondary border-bottom pb-2 mb-3">Educational Information</h5>
+                            <div class="row">
+                                <div class="col-4">
+                                    <p><strong>Year:</strong> <t t-esc="doc.year_id.name or '-'"/></p>
+                                </div>
+                                <div class="col-4">
+                                    <p><strong>Grade:</strong> <t t-esc="doc.grade_id.name or '-'"/></p>
+                                </div>
+                                <div class="col-4">
+                                    <p><strong>Class:</strong> <t t-esc="doc.class_id.name or '-'"/></p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </t>
+        </t>
+    </template>
+</odoo>

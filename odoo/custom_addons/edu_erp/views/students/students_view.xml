@@ -1,0 +1,143 @@
+<odoo>
+
+    <record id="students_view_search" model="ir.ui.view">
+        <field name="name">Students Search</field>
+        <field name="model">students</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="year_id" />
+                <field name="grade_id"/>
+                <filter name="group_year" string="By Year" context="{'group_by': 'year_id'}" />
+                <filter name="group_class" string="By Class" context="{'group_by': 'class_id'}" />
+                <filter name="group_grade" string="By Grade" context="{'group_by': 'grade_id'}" />
+                <filter name="group_grade" string="By Nationality" context="{'group_by': 'nationality'}" />
+                <filter name="group_nationality" string="By Nationality" context="{'group_by': 'nationality'}" />
+                <filter name="group_city" string="By City" context="{'group_by': 'city'}" />
+                <filter name="group_status" string="By Status" context="{'group_by': 'status'}" />
+            </search>
+        </field>
+    </record>
+
+
+    <record id="students_view_tree" model="ir.ui.view">
+        <field name="name">Students Tree</field>
+        <field name="model">students</field>
+        <field name="arch" type="xml">
+            <tree class="edu-table">
+                <field name="name" />
+                <field name="hcode" />
+                <field name="identifier" />
+                <field name="password" />
+                <field name="status" class="status-dot" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="students_view_form" model="ir.ui.view">
+        <field name="name">Students Form</field>
+        <field name="model">students</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <header>
+                        <button name="account_credentials" class="btn-primary" type="object" string="Generate Credentials" />
+                        <button name="generate_password" class="btn-primary" type="object" string="New Password" />
+                        <field name="status" class="btn-secondary text-center p-1 "/>
+                    </header>
+                    <group>
+                        <group>
+                            <div class="oe_title">
+                                <label for="hcode" />
+                                <h3>
+                                    <field name="hcode" readonly="1"/>
+                                </h3>
+                                <label for="name" />
+                                <h1>
+                                    <field name="name" style="width: auto; min-width: 300px; font-weight: 700; font-size: 26px;" class="form-control-plaintext d-inline-block"/>
+                                </h1>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="photo" widget="image" class="oe_avatar"/>
+                        </group>
+                    </group>
+                    <separator string="Family Info"/>
+                    <group>
+                        <group>
+                            <field name="mother_name" />
+                            <field name="mother_phone" />
+                        </group>
+                        <group>
+                            <field name="father_name" />
+                            <field name="father_phone" />
+                        </group>
+                    </group>
+                    <separator string="Personal Info"/>
+                    <group>
+                        <group>
+                            <field name="gender" />   
+                            <field name="birth_date" />
+                            <field name="phone" />   
+                            <field name="email" />   
+                        </group>
+                        <group>
+                            <field name="nationality" />   
+                            <field name="city" />   
+                            <field name="address" />
+                        </group>   
+                    </group>
+                    <separator string="Account Info"/>
+                    <group>
+                        <group>
+                            <field name="identifier" class="text-center bg-primary text-white rounded py-2 text-2xl" readonly="1"/> 
+                        </group>
+                        <group>
+                            <field name="password" class="text-center bg-primary text-white rounded py-2" readonly="1"/>
+                        </group>
+                    </group>
+                    <separator string="Educational Info"/>
+                    <group>
+                        <field name="year_id" />  
+                        <field name="grade_id" />  
+                        <field name="class_id" />  
+                    </group>
+                    <separator string="Payments" class="bg-secondary"/>
+                    <notebook>
+                        <page string="Invoices" class="bg-primary text-white">
+                            <field name="invoices_ids" context="{
+                                'default_student_id': active_id,
+                                'default_year_id': year_id,
+                                'default_grade_id': grade_id
+                            }">
+                                <tree>
+                                    <field name="date"/>
+                                    <field name="tuition_fee_id"/>
+                                    <field name="total_amount"/>
+                                    <field name="status"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <field name="date"/>
+                                            <field name="due_date"/>
+                                            <field name="year_id"/>
+                                            <field name="grade_id"/>
+                                            <field name="tuition_fee_id" domain="[('grade_id','=',grade_id), ('year_id', '=', year_id)]"/>
+                                            <field name="additional_fee_ids" widget="many2many_tags"/>
+                                            <field name="total_tuition" readonly="1"/>
+                                            <field name="total_additional" readonly="1"/>
+                                            <field name="total_amount" readonly="1"/>
+                                            <field name="status" widget="statusbar"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                    <field name="status" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

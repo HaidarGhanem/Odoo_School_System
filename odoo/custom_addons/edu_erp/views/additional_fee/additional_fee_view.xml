@@ -1,0 +1,49 @@
+<odoo>
+    <record id="additional_fee_view_tree" model="ir.ui.view">
+        <field name="name">Additional Fee Tree</field>
+        <field name="model">additional.fee</field>
+        <field name="arch" type="xml">
+            <tree string="Additional Fees" decoration-info="default_amount &lt;= 0" decoration-success="default_amount &gt; 0">
+                <field name="name" />
+                <field name="default_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="category" />
+                <field name="is_optional" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="additional_fee_view_form" model="ir.ui.view">
+        <field name="name">Additional Fee Form</field>
+        <field name="model">additional.fee</field>
+        <field name="arch" type="xml">
+            <form string="Additional Fee">
+                <sheet>
+                    <header>
+                        <button name="reset_price" type="object" string="Reset Price" class="btn-secondary" icon="fa-undo"/>
+                        <field name="default_amount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1" class="oe_highlight"/>
+                    </header>
+
+                    <div class="oe_title">
+                        <label for="name" class="text-muted"/>
+                        <h1>
+                            <field name="name" class="o_text_primary"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Fee Details">
+                            <field name="default_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="currency_id" />
+                            <field name="category" />
+                            <field name="is_optional" />
+                        </group>
+                        <group string="Applicability">
+                            <field name="grade_ids" widget="many2many_tags"/>
+                            <field name="description" placeholder="Notes about this fee (e.g., who pays it, when it applies)"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,63 @@
+<odoo>
+
+    <record id="semesters_view_search" model="ir.ui.view">
+        <field name="name">Semesters Search</field>
+        <field name="model">semesters</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="year_id" />
+                <filter name="is_active" string="Active" domain="[('status', '=', True)]" />
+            </search>
+        </field>
+    </record>
+
+    <record id="semesters_view_tree" model="ir.ui.view">
+        <field name="name">Semesters Tree</field>
+        <field name="model">semesters</field>
+        <field name="arch" type="xml">
+            <tree class="edu-table">
+                <field name="name" />
+                <field name="start_date" />
+                <field name="end_date" />
+                <field name="status" class="status-dot" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="semesters_view_form" model="ir.ui.view">
+        <field name="name">semesters Form</field>
+        <field name="model">semesters</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <header>
+                        <button name="activate_year" string="Activate" type="object" class="btn-primary" invisible="status"/>
+                        <button name="activate_year" string="Inactivate" type="object" class="btn-secondary" invisible="not status"/>
+                        <widget name="web_ribbon" title="Active" bg_color="text-bg-success" invisible="not status"/>
+                        <widget name="web_ribbon" title="Inactive" bg_color="text-bg-secondary" invisible="status"/>
+                    </header>
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <separator string="Dates"/>
+                    <group>
+                        <field name="start_date" />
+                        <field name="end_date" />   
+                    </group>
+                    <br />
+                    <div class="oe_title">
+                        <label for="year_id" />
+                        <h2>
+                            <field name="year_id" domain="[('status', '=', True)]"/>
+                        </h2>
+                    </div>
+                    <field name="status" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

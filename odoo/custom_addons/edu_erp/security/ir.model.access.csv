@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_years,access_years,model_years,,1,1,1,1
+access_semesters,access_semesters,model_semesters,,1,1,1,1
+access_grades,access_grades,model_grades,,1,1,1,1
+access_classes,access_classes,model_classes,,1,1,1,1
+access_subjects,access_subjects,model_subjects,,1,1,1,1
+access_tuition_fee,access_tuition_fee,model_tuition_fee,,1,1,1,1
+access_teachers,access_teachers,model_teachers,,1,1,1,1
+access_teacher_subject_line,access_teacher_subject_line,model_teacher_subject_line,,1,1,1,1
+access_students,access_students,model_students,,1,1,1,1
+access_additional_fee,access_additional_fee,model_additional_fee,,1,1,1,1
+access_student_invoice,access_student_invoice,model_student_invoice,,1,1,1,1

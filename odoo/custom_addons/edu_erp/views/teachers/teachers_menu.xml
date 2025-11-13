@@ -1,0 +1,8 @@
+<odoo>
+    <menuitem 
+        id="menu_school_teacher"
+        name="Teachers"
+        parent="edu_menu_root_administration"
+        action="teacher_view_action"
+    />
+</odoo>

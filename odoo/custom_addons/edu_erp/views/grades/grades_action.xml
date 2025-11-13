@@ -1,0 +1,7 @@
+<odoo>
+    <record id="grade_view_action" model="ir.actions.act_window">
+        <field name="name">Grades Views</field>
+        <field name="res_model">grades</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+</odoo>

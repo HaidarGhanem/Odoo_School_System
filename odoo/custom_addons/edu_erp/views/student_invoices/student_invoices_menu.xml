@@ -1,0 +1,8 @@
+<odoo>
+    <menuitem 
+        id="menu_school_student_invoices"
+        name="Student Invoices"
+        parent="edu_menu_root_financial"
+        action="student_invoice_view_action"
+    />
+</odoo>

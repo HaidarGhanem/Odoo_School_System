@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <record id="hcode_sequence" model="ir.sequence">
+            <field name="name">Hcode Seq</field>
+            <field name="code">hcode_seq</field>
+            <field name="prefix">H</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>
